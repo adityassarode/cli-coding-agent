@@ -1,7 +1,7 @@
 [project]
 name = "python-ai-agent"
 version = "0.1.0"
-description = "Add your description here"
+description = "A Python AI agent built with the Gemini API that can read, create, edit, and run files using natural language."
 readme = "README.md"
 authors = [
     { name = "Aditya Sarode", email = "hello@adityasarode.com" }
