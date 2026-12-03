@@ -1,5 +1,5 @@
 [project]
-name = "python-ai-agent"
+name = "cli-coding-agent"
 version = "0.1.0"
 description = "A Python AI agent built with the Gemini API that can read, create, edit, and run files using natural language."
 readme = "README.md"
@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-python-ai-agent = "python_ai_agent:main"
+cli-coding-agent = "main:main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
