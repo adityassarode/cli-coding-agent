@@ -112,11 +112,7 @@ The agent chooses which tools to use based on your instruction and returns the r
 
 ## Troubleshooting
 
-**1. Gemini API key error**
-
-Make sure your `.env` file exists in the project directory and contains a valid API key.
-
-**2. Module not found**
+**1. Module not found**
 
 Install the project dependencies again:
 
@@ -124,10 +120,10 @@ Install the project dependencies again:
 uv sync
 ```
 
-**3. File or directory not found**
+**2. File or directory not found**
 
 Check that the path exists inside the working directory configured in `config.py`.
 
-**4. Permission denied**
+**3. Permission denied**
 
 Make sure the requested files or folders are inside the configured working directory and that your operating system allows the agent to read, write, execute or delete them.
