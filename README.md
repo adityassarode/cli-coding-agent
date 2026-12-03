@@ -1,6 +1,6 @@
-# Python AI Agent
+# CLI Coding Agent
 
-A Python AI agent built using the Google Gemini API. Give it a working directory and tell it what you want to do. It can explore files, read and edit code, create files, delete files and directories, and run Python scripts.
+A CLI coding agent built in Python using the Google GenAI SDK (google-genai). Give it a working directory and tell it what you want to do. It can explore your project, read and edit code, create or delete files and folders, and run Python scripts.
 
 ## Features
 
