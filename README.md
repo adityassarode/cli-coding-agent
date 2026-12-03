@@ -1,6 +1,6 @@
 # CLI Coding Agent
 
-A CLI coding agent built in Python using the Google GenAI SDK (google-genai). Give it a working directory and tell it what you want to do. It can explore your project, read and edit code, create or delete files and folders, and run Python scripts.
+A CLI coding agent built in Python using Google's GenAI SDK (`google-genai`). Give it a working directory and tell it what you want to do. It can explore your project, read and edit code, create or delete files and folders, and run Python scripts.
 
 ## Features
 
@@ -28,7 +28,7 @@ On Linux or macOS:
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-Check installation:
+Check the installation:
 
 ```bash
 uv --version
@@ -37,23 +37,19 @@ uv --version
 **2. Clone the project**
 
 ```bash
-git clone https://github.com/adityassarode/python-ai-agent.git
-cd python-ai-agent
+git clone https://github.com/adityassarode/cli-coding-agent.git
+cd cli-coding-agent
 ```
 
-**3. Create a virtual environment**
+**3. Install dependencies**
 
 ```bash
-uv venv
+uv sync
 ```
 
-**4. Install dependencies**
+This creates a virtual environment and installs the dependencies listed in `pyproject.toml` and `uv.lock`.
 
-```bash
-uv add google-genai python-dotenv
-```
-
-**5. Set up your API key**
+**4. Set up your API key**
 
 Create a `.env` file in the project directory:
 
@@ -71,64 +67,58 @@ I've included a `calculator` folder so you can test the agent without creating y
 
 ## Run the Agent
 
-Use `uv run` followed by your instruction:
+### Option 1: Use the CLI command (Recommended)
+
+Install the project locally:
 
 ```bash
-uv run main.py "your instruction here"
+uv pip install -e .
 ```
 
-Here are a few things you can try:
+Now you can run the agent directly:
 
-**Explore a project**
+```bash
+cli-coding-agent "Explore the project and explain its structure"
+```
+
+You can use the same command for other tasks:
+
+```bash
+cli-coding-agent "Find bugs in the calculator project and fix them"
+cli-coding-agent "Read calculator.py and explain how it works"
+cli-coding-agent "Create a Python file that calculates factorial"
+cli-coding-agent "Run main.py and tell me its output"
+cli-coding-agent "Delete the test.txt file"
+cli-coding-agent "Delete the old_directory folder"
+```
+
+You no longer need to write `uv run` or `main.py` every time.
+
+### Option 2: Run using uv
+
+You can also run the agent without installing the CLI command separately:
+
 ```bash
 uv run main.py "Explore the project and explain its structure"
 ```
 
-**Find and fix bugs**
+Or use the registered project command through uv:
+
 ```bash
-uv run main.py "Find bugs in the calculator project and fix them"
+uv run cli-coding-agent "Explore the project and explain its structure"
 ```
 
-**Read a file**
-```bash
-uv run main.py "Read calculator.py and explain how it works"
-```
-
-**Create a file**
-```bash
-uv run main.py "Create a Python file that calculates factorial"
-```
-
-**Run a Python program**
-```bash
-uv run main.py "Run main.py and tell me its output"
-```
-
-**Delete a file**
-```bash
-uv run main.py "Delete the test.txt file"
-```
-
-**Delete a directory**
-```bash
-uv run main.py "Delete the old_directory folder"
-```
-
-The agent will decide which tools to use based on your instruction and return the result.
+The agent chooses which tools to use based on your instruction and returns the result.
 
 ## Troubleshooting
 
 **1. Gemini API key error**
 
-Make sure your `.env` file exists in the project directory and contains a valid API key:
-
-```env
-GEMINI_API_KEY=your_gemini_api_key
-```
+Make sure your `.env` file exists in the project directory and contains a valid API key.
 
 **2. Module not found**
 
-Install the project dependencies:
+Install the project dependencies again:
 
 ```bash
 uv sync
@@ -140,4 +130,4 @@ Check that the path exists inside the working directory configured in `config.py
 
 **4. Permission denied**
 
-Make sure the agent has permission to read, write, execute, or delete the requested files.
+Make sure the requested files or folders are inside the configured working directory and that your operating system allows the agent to read, write, execute or delete them.
